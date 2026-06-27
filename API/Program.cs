@@ -1,3 +1,5 @@
+using Application.Activities.Queries;
+using Application.Core;
 using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
@@ -15,6 +17,10 @@ builder.Services.AddDbContext<Persistence.AppDBContextClass>(opt =>
     opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 builder.Services.AddCors();
+builder.Services.AddMediatR(x =>
+x.RegisterServicesFromAssemblyContaining<GetActivitiesList.Handler>());
+
+builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfiles));
 var app = builder.Build();
 
 //Adding cors
