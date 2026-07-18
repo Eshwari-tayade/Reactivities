@@ -1,5 +1,6 @@
 import { Paper, Box, Typography, TextField, Button } from "@mui/material";
 import type { SubmitEvent } from "react";
+import { useActivities } from "../../../lib/hooks/useActivities";
 
 type Props = {
   activity?: Activity;
@@ -9,9 +10,11 @@ type Props = {
 export default function ActivityForm({
   activity,
   closeForm,
-  submitForm,
+  //submitForm,
 }: Props) {
-  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+  const { updateActivity, createActivity } = useActivities();
+
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     //console.log(event);
     const formData = new FormData(event.currentTarget);
@@ -20,8 +23,15 @@ export default function ActivityForm({
       data[key] = value;
     });
 
-    if (activity) data.id = activity.id;
-    submitForm(data as unknown as Activity);
+    if (activity) {
+      data.id = activity.id;
+      await updateActivity.mutateAsync(data as unknown as Activity);
+      closeForm();
+    } else {
+      await createActivity.mutateAsync(data as unknown as Activity);
+      closeForm();
+    }
+    //submitForm(data as unknown as Activity);
   };
   return (
     <Paper sx={{ borderRadius: 3, padding: 3 }}>
@@ -58,7 +68,11 @@ export default function ActivityForm({
           name="date"
           label="Date"
           type="date"
-          defaultValue={activity?.date}
+          defaultValue={
+            activity?.date
+              ? new Date(activity.date).toISOString().split("T")[0]
+              : new Date().toISOString().split("T")[0]
+          }
         />
 
         <TextField name="city" label="City" defaultValue={activity?.city} />
@@ -74,7 +88,12 @@ export default function ActivityForm({
           <Button onClick={closeForm} color="inherit">
             Cancel
           </Button>
-          <Button type="submit" color="success" variant="contained">
+          <Button
+            type="submit"
+            color="success"
+            variant="contained"
+            disabled={updateActivity.isPending || createActivity.isPending}
+          >
             Submit
           </Button>
         </Box>
