@@ -37,7 +37,7 @@ const { data: activities, isPending } = useQuery({
       await agent.delete(`/activities/${id}`)
     },
     onSuccess: async() => {
-      await queryClient.invalidateQueries({ queryKey: ['activities']})
+      await queryClient.invalidateQueries({ queryKey: ['activities']})//for updating the list of activities after deleting an activity
     }
   })
 
