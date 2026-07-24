@@ -1,9 +1,9 @@
 import { useQuery,useMutation, useQueryClient } from "@tanstack/react-query";
 import agent from "../api/agent";
 
-export const useActivities =() => {
+export const useActivities =(id? : string) => {
 const { data: activities, isPending } = useQuery({
-    queryKey: ["activities"],
+    queryKey: ["activities"],//cache
     queryFn: async () => {
       // const response = await axios.get<Activity[]>(  // using axios
       //   "https://localhost:5001/api/Activities",
@@ -12,6 +12,15 @@ const { data: activities, isPending } = useQuery({
       return response.data;
     },
   });
+
+  const {data: activity, isLoading : isLoadingActivity } = useQuery({
+    queryKey: ["actities",id],
+    queryFn: async () => {
+      const response = await agent.get<Activity>(`/activities/${id}`);
+      return response.data;
+    },
+    enabled: !!id, //this query will only run if id is not null or undefined 
+  })
 
   const queryClient = useQueryClient();
   const updateActivity = useMutation ({
@@ -25,7 +34,8 @@ const { data: activities, isPending } = useQuery({
 
   const createActivity = useMutation({
     mutationFn: async(activity : Activity) => {
-      await agent.post('/activities', activity)
+      const response =  await agent.post('/activities', activity)
+      return response.data;
     },
     onSuccess: async() => {
       await queryClient.invalidateQueries({ queryKey: ['activities']})
@@ -46,6 +56,8 @@ const { data: activities, isPending } = useQuery({
     isPending,
     updateActivity,
     createActivity,
-    deleteActivity
+    deleteActivity,
+    activity,
+    isLoadingActivity
   }
 }

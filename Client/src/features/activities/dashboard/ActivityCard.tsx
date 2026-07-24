@@ -7,16 +7,17 @@ import {
   Button,
   Box,
 } from "@mui/material";
+import { Link } from "react-router";
 import { useActivities } from "../../../lib/hooks/useActivities";
 type Props = {
   activity: Activity;
-  selectActivity: (id: string) => void;
+  //selectActivity: (id: string) => void;
   //deleteActivity: (id: string) => void;
 };
 
 export default function ActivityCard({
   activity,
-  selectActivity,
+  //selectActivity,
   //deleteActivity,
 }: Props) {
   const { deleteActivity } = useActivities();
@@ -38,7 +39,8 @@ export default function ActivityCard({
         <Chip label={activity.category} variant="outlined" />
         <Box display="flex" gap={3}>
           <Button
-            onClick={() => selectActivity(activity.id)}
+            component={Link}
+            to={`/activities/${activity.id}`}
             size="medium"
             variant="contained"
           >

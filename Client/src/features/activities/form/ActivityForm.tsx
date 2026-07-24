@@ -1,19 +1,18 @@
-import { Paper, Box, Typography, TextField, Button } from "@mui/material";
+import { Paper, Box, Typography, TextField, Button, Link } from "@mui/material";
 import type { SubmitEvent } from "react";
 import { useActivities } from "../../../lib/hooks/useActivities";
+import { useNavigate, useParams } from "react-router";
 
-type Props = {
-  activity?: Activity;
-  closeForm: () => void;
-  submitForm: (activity: Activity) => void;
-};
-export default function ActivityForm({
-  activity,
-  closeForm,
-  //submitForm,
-}: Props) {
-  const { updateActivity, createActivity } = useActivities();
-
+// type Props = {
+//   activity?: Activity;
+//   closeForm: () => void;
+//   //submitForm: (activity: Activity) => void;
+// };
+export default function ActivityForm() {
+  const { id } = useParams();
+  const { updateActivity, createActivity, activity, isLoadingActivity } =
+    useActivities(id);
+  const navigate = useNavigate();
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     //console.log(event);
@@ -26,17 +25,24 @@ export default function ActivityForm({
     if (activity) {
       data.id = activity.id;
       await updateActivity.mutateAsync(data as unknown as Activity);
-      closeForm();
+      navigate(`/activities/${activity.id}`);
+      //closeForm();
     } else {
-      await createActivity.mutateAsync(data as unknown as Activity);
-      closeForm();
+      createActivity.mutate(data as unknown as Activity, {
+        onSuccess: (id) => {
+          navigate(`/activities/${id}`);
+        },
+      });
+      //closeForm();
     }
     //submitForm(data as unknown as Activity);
   };
+
+  if (isLoadingActivity) return <Typography>Loading...!</Typography>;
   return (
     <Paper sx={{ borderRadius: 3, padding: 3 }}>
       <Typography variant="h5" gutterBottom color="primary">
-        Create Activity
+        {activity ? "Edit Activity" : "Create Activity"}
       </Typography>
 
       <Box
@@ -85,7 +91,7 @@ export default function ActivityForm({
             gap: 3,
           }}
         >
-          <Button onClick={closeForm} color="inherit">
+          <Button onClick={() => navigate(`/activities/${id}`)} color="inherit">
             Cancel
           </Button>
           <Button

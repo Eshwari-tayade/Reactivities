@@ -7,11 +7,13 @@ import {
   Container,
   Button,
 } from "@mui/material";
+import { NavLink } from "react-router";
+import MenuItemLink from "../shared/components/MenuItemLink";
 
-type Props = {
-  openForm: (id: string) => void;
-};
-export default function Navbar({ openForm }: Props) {
+// type Props = {
+//   openForm: (id: string) => void;
+// };
+export default function Navbar() {
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar
@@ -25,7 +27,18 @@ export default function Navbar({ openForm }: Props) {
           <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
             <Box sx={{ display: "flex", gap: 2 }}>
               <Group fontSize="large" />
-              <Typography variant="h4">Reactivities</Typography>
+              <Typography
+                component={NavLink}
+                to="/"
+                variant="h4"
+                sx={{
+                  color: "inherit",
+                  textDecoration: "none",
+                  fontWeight: "bold",
+                }}
+              >
+                Reactivities
+              </Typography>
             </Box>
             <Box
               sx={{
@@ -35,17 +48,17 @@ export default function Navbar({ openForm }: Props) {
                 fontWeight: "bold",
               }}
             >
-              <Button color="inherit">Activities</Button>
-              <Button color="inherit">About</Button>
-              <Button color="inherit">Contact</Button>
+              <MenuItemLink to="/activities">Activities</MenuItemLink>
+              <MenuItemLink to="/createActivity">Create Activity</MenuItemLink>
             </Box>
             <Button
               size="large"
               variant="contained"
               color="warning"
-              onClick={openForm}
+              //onClick={openForm}
+              onClick={() => {}}
             >
-              Create Activity
+              User Name
             </Button>
           </Toolbar>
         </Container>

@@ -2,19 +2,20 @@
 // import viteLogo from "./assets/vite.svg";
 // import heroImg from "./assets/hero.png";
 // import "./App.css";
-import { Container, CssBaseline, Box, Typography } from "@mui/material";
-import { useState } from "react";
+import { Container, CssBaseline, Box } from "@mui/material";
+//import { useState } from "react";
 import Navbar from "./Navbar";
-import ActivityDashboard from "../../features/activities/dashboard/ActivityDashboard";
-import { useActivities } from "../../lib/hooks/useActivities";
+//import ActivityDashboard from "../../features/activities/dashboard/ActivityDashboard";
+import { Outlet } from "react-router";
+//import { useActivities } from "../../lib/hooks/useActivities";
 function App() {
   // //const [activities, setActivities] = useState<Activity[]>([]);//
-  const [selectedActivity, setSelectedActivity] = useState<
-    Activity | undefined
-  >(undefined);
-  const [editMode, setEditMode] = useState(false);
+  // const [selectedActivity, setSelectedActivity] = useState<
+  //   Activity | undefined
+  // >(undefined);
+  //const [editMode, setEditMode] = useState(false);
 
-  const { activities, isPending } = useActivities();
+  //const { activities, isPending } = useActivities();
   // useEffect(() => {
   //   axios
   //     .get<Activity[]>("https://localhost:5001/api/Activities")
@@ -24,28 +25,28 @@ function App() {
   //   //   .then((data) => setActivities(data));
   // }, []);
 
-  const handleSelectedActivity = (id: string) => {
-    const activity = activities?.find((x) => x.id === id);
+  // const handleSelectedActivity = (id: string) => {
+  //   const activity = activities?.find((x) => x.id === id);
 
-    if (activity) {
-      setSelectedActivity(activity);
-    }
-  };
+  //   if (activity) {
+  //     setSelectedActivity(activity);
+  //   }
+  // };
 
-  const handleCancelSelectedActivity = () => {
-    setSelectedActivity(undefined);
-  };
+  // const handleCancelSelectedActivity = () => {
+  //   setSelectedActivity(undefined);
+  // };
 
-  const handleOpenForm = (id?: string) => {
-    if (id) handleSelectedActivity(id);
-    else handleCancelSelectedActivity();
+  // const handleOpenForm = (id?: string) => {
+  //   if (id) handleSelectedActivity(id);
+  //   else handleCancelSelectedActivity();
 
-    setEditMode(true);
-  };
+  //   setEditMode(true);
+  // };
 
-  const handleCloseForm = () => {
-    setEditMode(false);
-  };
+  // const handleCloseForm = () => {
+  //   setEditMode(false);
+  // };
 
   //can achieve through update activity hook
   // const handleSubmitForm = (activity: Activity) => {
@@ -70,23 +71,24 @@ function App() {
   return (
     <Box sx={{ bgcolor: "#eeeeee", minHeight: "100vh" }}>
       <CssBaseline />
-      <Navbar openForm={handleOpenForm} />
+      {/* <Navbar openForm={handleOpenForm} /> */}
+      <Navbar />
       <Container maxWidth="xl" sx={{ mt: 3 }}>
-        {!activities || isPending ? (
+        <Outlet />
+        {/* {!activities || isPending ? (
           <Typography>Loading....</Typography>
         ) : (
-          <ActivityDashboard
-            activities={activities}
-            selectActivity={handleSelectedActivity}
-            cancelSelectActivity={handleCancelSelectedActivity}
-            selectedActivity={selectedActivity}
-            editMode={editMode}
-            openForm={handleOpenForm}
-            closeForm={handleCloseForm}
-            //submitForm={handleSubmitForm}
-            //deleteActivity={handleDelete}
-          />
-        )}
+          
+          // activities={activities}//removing as we gonna handle this in other way and our routing also dont need prop drilling
+          // selectActivity={handleSelectedActivity}
+          // cancelSelectActivity={handleCancelSelectedActivity}
+          // selectedActivity={selectedActivity}
+          // editMode={editMode}
+          // openForm={handleOpenForm}
+          // closeForm={handleCloseForm}
+          //submitForm={handleSubmitForm}
+          //deleteActivity={handleDelete}
+        )} */}
       </Container>
     </Box>
   );
