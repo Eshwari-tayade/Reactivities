@@ -3,7 +3,7 @@ import App from "../layouts/App.tsx";
 import ActivityForm from "../../features/activities/form/ActivityForm.tsx";
 import HomePage from "../../features/home/HomePage.tsx";
 import ActivityDashboard from "../../features/activities/dashboard/ActivityDashboard.tsx";
-import ActivityDetails from "../../features/activities/details/ActivityDetails.tsx";
+import ActivityDetailsPage from "../../features/activities/details/ActivityDetailsPage.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -12,7 +12,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "", element: <HomePage /> },
       { path: "activities", element: <ActivityDashboard /> },
-      { path: "activities/:id", element: <ActivityDetails /> },
+      { path: "activities/:id", element: <ActivityDetailsPage /> },
       { path: "createActivity", element: <ActivityForm key="create" /> },
       { path: "manage/:id", element: <ActivityForm /> },
     ],

@@ -10,9 +10,6 @@ import {
 import { NavLink } from "react-router";
 import MenuItemLink from "../shared/components/MenuItemLink";
 
-// type Props = {
-//   openForm: (id: string) => void;
-// };
 export default function Navbar() {
   return (
     <Box sx={{ flexGrow: 1 }}>
@@ -55,7 +52,6 @@ export default function Navbar() {
               size="large"
               variant="contained"
               color="warning"
-              //onClick={openForm}
               onClick={() => {}}
             >
               User Name

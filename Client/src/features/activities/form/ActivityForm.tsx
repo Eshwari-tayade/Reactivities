@@ -1,13 +1,8 @@
-import { Paper, Box, Typography, TextField, Button, Link } from "@mui/material";
+import { Paper, Box, Typography, TextField, Button } from "@mui/material";
 import type { SubmitEvent } from "react";
 import { useActivities } from "../../../lib/hooks/useActivities";
 import { useNavigate, useParams } from "react-router";
 
-// type Props = {
-//   activity?: Activity;
-//   closeForm: () => void;
-//   //submitForm: (activity: Activity) => void;
-// };
 export default function ActivityForm() {
   const { id } = useParams();
   const { updateActivity, createActivity, activity, isLoadingActivity } =
@@ -26,16 +21,13 @@ export default function ActivityForm() {
       data.id = activity.id;
       await updateActivity.mutateAsync(data as unknown as Activity);
       navigate(`/activities/${activity.id}`);
-      //closeForm();
     } else {
       createActivity.mutate(data as unknown as Activity, {
         onSuccess: (id) => {
           navigate(`/activities/${id}`);
         },
       });
-      //closeForm();
     }
-    //submitForm(data as unknown as Activity);
   };
 
   if (isLoadingActivity) return <Typography>Loading...!</Typography>;
