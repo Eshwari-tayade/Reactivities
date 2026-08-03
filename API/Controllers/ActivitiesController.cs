@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using Application.Activities.Command;
+using Application.Activities.DTOs;
 using Application.Activities.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -29,28 +30,29 @@ public class ActivitiesController : BaseApiController
 
         // return Ok(activity);
 
-        return await Mediator.Send(new GetActivitiy.Query { Id = id });
+        throw new Exception("This is a test exception");
+
+        return HandleResult(await Mediator.Send(new GetActivitiy.Query { Id = id }));
+
+
 
     }
 
     [HttpPost]
-    public async Task<ActionResult<string>> CreateActivity(Domain.Activity activity)
+    public async Task<ActionResult<string>> CreateActivity(CreateActivityDto activityDto)
     {
-        return await Mediator.Send(new CreateActivity.Command { Activity = activity });
+        return HandleResult(await Mediator.Send(new CreateActivity.Command { ActivityDto = activityDto }));
     }
 
     [HttpPut]
     public async Task<ActionResult> EditActivity(Domain.Activity activity)
     {
-        await Mediator.Send(new EditActivity.Command { activity = activity });
-
-        return NoContent();
+        return HandleResult(await Mediator.Send(new EditActivity.Command { activity = activity }));
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteActivity(string id)
     {
-        await Mediator.Send(new DeleteActivity.Command { Id = id });
-        return Ok();
+        return HandleResult(await Mediator.Send(new DeleteActivity.Command { Id = id }));
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Data.Common;
+using Application.Core;
 using Domain;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -9,21 +10,21 @@ namespace Application.Activities.Queries;
 
 public class GetActivitiy
 {
-    public class Query : IRequest<Activity>
+    public class Query : IRequest<Results<Activity>>
     {
         public required string Id { get; set; }
     }
 
-    public class Handler(AppDBContextClass context) : IRequestHandler<Query, Activity>
+    public class Handler(AppDBContextClass context) : IRequestHandler<Query, Results<Activity>>
     {
-        public async Task<Activity> Handle(Query request, CancellationToken cancellationToken)
+        public async Task<Results<Activity>> Handle(Query request, CancellationToken cancellationToken)
         {
             var activity = await context.Activities.FindAsync([request.Id], cancellationToken);
 
             if (activity == null)
-                throw new Exception("Activity not found.");
+                return Results<Activity>.Failure("Activity not found.", 404);
             else
-                return activity;
+                return Results<Activity>.Success(activity);
         }
     }
 }

@@ -1,8 +1,11 @@
+using Application.Activities.Command;
 using Application.Activities.Queries;
 using Application.Core;
-using Microsoft.CodeAnalysis.Options;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Application.Activities.Validators;
 using Persistence;
+using API.Middleware;
 
 //var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
 var builder = WebApplication.CreateBuilder(args);
@@ -18,10 +21,20 @@ builder.Services.AddDbContext<Persistence.AppDBContextClass>(opt =>
 });
 builder.Services.AddCors();
 builder.Services.AddMediatR(x =>
-x.RegisterServicesFromAssemblyContaining<GetActivitiesList.Handler>());
+{
+    x.RegisterServicesFromAssemblyContaining<GetActivitiesList.Handler>();
+    x.AddOpenBehavior(typeof(ValidationBehaviour<,>));
+}
+);
 
 builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfiles));
+builder.Services.AddValidatorsFromAssemblyContaining<CreateActivityValidators>();
+builder.Services.AddTransient<ExceptionMiddleware>();// Transient service means it will get initialized when its needed and will be destroyed after the request is completed. It is used for lightweight, stateless services that do not maintain any state between requests.
+
+
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionMiddleware>();//Adding the middleware to the pipeline and it needs to be added before the app.MapControllers() so that it can catch any exceptions thrown by the controllers.
 
 //Adding cors
 app.UseCors(x => x.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:3000", "https://localhost:3000"));

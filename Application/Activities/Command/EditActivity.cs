@@ -1,4 +1,5 @@
 using System;
+using Application.Core;
 using AutoMapper;
 using Domain;
 using MediatR;
@@ -8,23 +9,32 @@ namespace Application.Activities.Command;
 
 public class EditActivity
 {
-    public class Command : IRequest
+    public class Command : IRequest<Results<Unit>>
     {
         public required Activity activity { get; set; }
     }
 
-    public class Handler(AppDBContextClass context, IMapper mapper) : IRequestHandler<Command>
+    public class Handler(AppDBContextClass context, IMapper mapper) : IRequestHandler<Command, Results<Unit>>
     {
-        public async Task Handle(Command command, CancellationToken cancellationToken)
+        public async Task<Results<Unit>> Handle(Command command, CancellationToken cancellationToken)
         {
-                    var activity = await context.Activities
-                    .FindAsync(command.activity.Id, cancellationToken) ?? throw new Exception("Activity now found.");
+            var activity = await context.Activities
+            .FindAsync(command.activity.Id, cancellationToken);
+
+
+            if (activity == null)
+                return Results<Unit>.Failure("Activity not found.", 404);
 
             //activity.Title = command.activity.Title; manuall mapping
             mapper.Map(command.activity, activity);//Automapper
 
 
-            await context.SaveChangesAsync(cancellationToken);
+            var result = await context.SaveChangesAsync(cancellationToken) >= 1;
+
+            if (result != true)
+                return Results<Unit>.Failure("Failure to update the activity", 400);
+
+            return Results<Unit>.Success(Unit.Value);
         }
     }
 }
