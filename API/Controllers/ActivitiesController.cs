@@ -30,7 +30,7 @@ public class ActivitiesController : BaseApiController
 
         // return Ok(activity);
 
-        throw new Exception("This is a test exception");
+        //throw new Exception("This is a test exception");
 
         return HandleResult(await Mediator.Send(new GetActivitiy.Query { Id = id }));
 
@@ -45,9 +45,9 @@ public class ActivitiesController : BaseApiController
     }
 
     [HttpPut]
-    public async Task<ActionResult> EditActivity(Domain.Activity activity)
+    public async Task<ActionResult> EditActivity(EditActivityDto activityDto)
     {
-        return HandleResult(await Mediator.Send(new EditActivity.Command { activity = activity }));
+        return HandleResult(await Mediator.Send(new EditActivity.Command { ActivityDto = activityDto }));
     }
 
     [HttpDelete("{id}")]
