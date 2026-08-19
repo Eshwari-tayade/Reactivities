@@ -4,6 +4,7 @@ import { useLocation } from "react-router";
 
 export const useActivities =(id? : string) => {
 
+  console.log("Entered useActivities hook");
   const location = useLocation();
 const { data: activities, isPending } = useQuery({
     queryKey: ["activities"],//cache
@@ -28,7 +29,9 @@ const { data: activities, isPending } = useQuery({
 
   const queryClient = useQueryClient();
   const updateActivity = useMutation ({
+    
     mutationFn: async(activity : Activity) => {
+      console.log("Entered updateActivity mutation");
       await agent.put('/activities', activity)
     },
     onSuccess: async() => {
@@ -38,6 +41,7 @@ const { data: activities, isPending } = useQuery({
 
   const createActivity = useMutation({
     mutationFn: async(activity : Activity) => {
+      console.log("Entered createActivity mutation");
       const response =  await agent.post('/activities', activity)
       return response.data;
     },

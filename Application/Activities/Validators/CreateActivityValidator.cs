@@ -10,6 +10,6 @@ public class CreateActivityValidators : BaseActivityValidator<CreateActivity.Com
 {
     public CreateActivityValidators() : base(x => x.ActivityDto)
     {
-
+        Console.WriteLine("Entered CreateActivityValidators");
     }
 }

@@ -10,6 +10,7 @@ public class BaseActivityValidator<T, TDto> : AbstractValidator<T> where T : cla
 {
     public BaseActivityValidator(Func<T, TDto> selector)
     {
+        Console.WriteLine("Entered BaseActivityValidator");
         RuleFor(x => selector(x).Title)
         .NotEmpty().WithMessage("Title is required man.")
         .MaximumLength(100).WithMessage("Title Length must be upto 100.");

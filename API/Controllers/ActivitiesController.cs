@@ -41,12 +41,14 @@ public class ActivitiesController : BaseApiController
     [HttpPost]
     public async Task<ActionResult<string>> CreateActivity(CreateActivityDto activityDto)
     {
+        Console.WriteLine("Entered CreateActivity API");
         return HandleResult(await Mediator.Send(new CreateActivity.Command { ActivityDto = activityDto }));
     }
 
     [HttpPut]
     public async Task<ActionResult> EditActivity(EditActivityDto activityDto)
     {
+        Console.WriteLine("Entered EditActivity API");
         return HandleResult(await Mediator.Send(new EditActivity.Command { ActivityDto = activityDto }));
     }
 

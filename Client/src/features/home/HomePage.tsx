@@ -3,6 +3,8 @@ import { Box, Button, Paper, Typography } from "@mui/material";
 import { Link } from "react-router";
 
 export default function HomePage() {
+  console.log("EnteredHomePage");
+
   return (
     <Paper
       sx={{

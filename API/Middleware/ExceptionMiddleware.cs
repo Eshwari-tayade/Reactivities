@@ -8,6 +8,7 @@ public class ExceptionMiddleware(ILogger<ExceptionMiddleware> logger, IHostEnvir
 {
     public async Task InvokeAsync(HttpContext context, RequestDelegate next)
     {
+        Console.WriteLine("Entered ExceptionMiddleware");
         try
         {
             await next(context);
